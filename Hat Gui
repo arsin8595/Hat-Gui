@@ -1,0 +1,94 @@
+local TextChatService = game:GetService("TextChatService")
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+-- Create the ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "HatLoaderGUI"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = player:WaitForChild("PlayerGui")
+
+-- Create Main Frame (Centered)
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 400, 0, 150)
+mainFrame.Position = UDim2.new(0.5, -200, 0.5, -75) -- Perfect center
+mainFrame.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+mainFrame.BorderSizePixel = 0
+mainFrame.Parent = screenGui
+
+-- Add rounded corners to the frame
+local uiCorner = Instance.new("UICorner")
+uiCorner.CornerRadius = UDim.new(0, 10)
+uiCorner.Parent = mainFrame
+
+-- Left Button: Man Face Hat
+local leftButton = Instance.new("TextButton")
+leftButton.Size = UDim2.new(0, 160, 0, 60)
+leftButton.Position = UDim2.new(0, 25, 0.5, -30)
+leftButton.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+leftButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+leftButton.Text = "Man Face Hat"
+leftButton.Font = Enum.Font.SourceSansBold
+leftButton.TextSize = 20
+leftButton.Parent = mainFrame
+
+local leftCorner = Instance.new("UICorner")
+leftCorner.CornerRadius = UDim.new(0, 8)
+leftCorner.Parent = leftButton
+
+-- Right Button: Larry Hat
+local rightButton = Instance.new("TextButton")
+rightButton.Size = UDim2.new(0, 160, 0, 60)
+rightButton.Position = UDim2.new(1, -185, 0.5, -30)
+rightButton.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+rightButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+rightButton.Text = "Larry Hat"
+rightButton.Font = Enum.Font.SourceSansBold
+rightButton.TextSize = 20
+rightButton.Parent = mainFrame
+
+local rightCorner = Instance.new("UICorner")
+rightCorner.CornerRadius = UDim.new(0, 8)
+rightCorner.Parent = rightButton
+
+--- BUTTON ACTIONS ---
+
+-- Function for Larry Hat (Right Button)
+rightButton.MouseButton1Click:Connect(function()
+    screenGui:Destroy() -- Makes the GUI disappear instantly
+    
+    -- First chat (13 BIG Larry Items)
+    TextChatService.TextChannels.RBXGeneral:SendAsync("-gh 93639783833382 93639783833382 93639783833382 93639783833382 93639783833382 93639783833382 93639783833382 93639783833382 93639783833382 93639783833382 93639783833382 93639783833382 93639783833382")
+    
+    task.wait(2)
+    
+    -- Second chat (13 more BIG Larry Items = 26 Total)
+    TextChatService.TextChannels.RBXGeneral:SendAsync("-gh 93639783833382 93639783833382 93639783833382 93639783833382 93639783833382 93639783833382 93639783833382 93639783833382 93639783833382 93639783833382 93639783833382 93639783833382 93639783833382")
+    
+    task.wait(2)
+    
+    -- Sends "-net"
+    if TextChatService.TextChannels:FindFirstChild("RBXGeneral") then
+        TextChatService.TextChannels.RBXGeneral:SendAsync("-net")
+    end
+end)
+
+-- Function for Man Face Hat (Left Button)
+leftButton.MouseButton1Click:Connect(function()
+    screenGui:Destroy() -- Makes the GUI disappear instantly
+    
+    -- First chat (16 Manly Cubes)
+    TextChatService.TextChannels.RBXGeneral:SendAsync("-gh 17181773518 17181773518 17181773518 17181773518 17181773518 17181773518 17181773518 17181773518 17181773518 17181773518 17181773518 17181773518 17181773518 17181773518 17181773518 17181773518")
+    
+    task.wait(2)
+    
+    -- Second chat (16 more Manly Cubes)
+    TextChatService.TextChannels.RBXGeneral:SendAsync("-gh 17181773518 17181773518 17181773518 17181773518 17181773518 17181773518 17181773518 17181773518 17181773518 17181773518 17181773518 17181773518 17181773518 17181773518 17181773518 17181773518")
+    
+    task.wait(2)
+    
+    -- Sends "-net"
+    if TextChatService.TextChannels:FindFirstChild("RBXGeneral") then
+        TextChatService.TextChannels.RBXGeneral:SendAsync("-net")
+    end
+end)
